@@ -134,6 +134,9 @@ dialog button{position:absolute;top:8px;right:8px}
 .vote .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
 .vote .n{font-family:Archivo,sans-serif;font-weight:800;font-size:28px;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
 .verdict{font-size:19px;background:var(--redbg);color:#fff;border-radius:12px;padding:18px}
+.recap{white-space:pre-wrap;font:15px/1.5 "Source Sans 3",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:420px;overflow:auto}
+.steps{padding-left:1.3em;margin:10px 0 0}.steps li{margin:6px 0}
+@media print{header,nav,footer,.actions,.choices,#app>.card:last-child,.card>h2+.lead{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.recap{max-height:none;border:0;background:#fff;color:#000;font-size:12pt}}
 footer{color:var(--soft);font-size:14px;text-align:center}
 </style>
 <dialog id="lb"><button type="button" id="lbx">Fermer</button><img id="lbimg" alt=""></dialog>
@@ -166,6 +169,7 @@ let timer=null,left=18*60,cur="";
 function renderTabs(){
  const all=Object.entries(G).map(([k,g])=>`<a href="#${k}" style="--c:${g.c}" ${cur===k?'aria-current="page"':''}><b>Groupe ${g.n} · ${g.t}</b><span>${g.s}</span></a>`);
  all.push(`<a href="#president" style="--c:var(--gold)" ${cur==="president"?'aria-current="page"':''}><b>Président du tribunal</b><span>Votes, audience, verdict</span></a>`);
+ all.push(`<a href="#enregistrer" style="--c:#2e7d4f" ${cur==="enregistrer"?'aria-current="page"':''}><b>Enregistrer mon travail</b><span>PDF à déposer sur Pronote</span></a>`);
  tabs.innerHTML=all.join("");
 }
 function field(k,label,area){const v=esc((S[cur]||{})[k]||"");return area?`<div><label for="f-${k}">${label}</label><textarea id="f-${k}" data-k="${k}">${v}</textarea></div>`:`<div><label for="f-${k}">${label}</label><input type="text" id="f-${k}" data-k="${k}" value="${v}"></div>`}
@@ -191,7 +195,7 @@ function renderGroup(k){
  <section class="piece"><div class="stamp" id="stamp">Dossier complet</div><h2>Pièce à conviction n° ${g.n}</h2><p class="hint">Les témoins s'en serviront à la barre.</p>
  <div class="grid">${PF.map(p=>field(p[0],p[1],true)).join("")}
  <div><label>Cette preuve soutient plutôt…</label><div class="choices" data-k="camp">${["Paley : un ingénieur parfait","Darwin : l'évolution"].map(o=>`<button type="button" aria-pressed="${S[k].camp===o}">${o}</button>`).join("")}</div></div></div>
- <div class="actions"><button type="button" class="primary" id="copy">Copier notre pièce à conviction</button><button type="button" id="clr">Tout effacer</button><span class="msg" id="msg">À coller ensuite sur Pronote ou dans un document.</span></div></section>`;
+ <div class="actions"><button type="button" class="primary" id="copy">Copier notre pièce à conviction</button><button type="button" id="clr">Tout effacer</button><span class="msg" id="msg">Pour rendre votre travail : onglet « Enregistrer mon travail ».</span></div></section>`;
  progress();tick();
 }
 function progress(){
@@ -203,11 +207,11 @@ function progress(){
  const st=document.getElementById("stamp");if(st)st.classList.toggle("on",p===100);
 }
 function tick(){const el=document.getElementById("tm");if(!el)return;const m=Math.floor(Math.max(left,0)/60),s=Math.max(left,0)%60;el.textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;el.classList.toggle("out",left<=0);const b=document.getElementById("tgo");if(b)b.textContent=timer?"Pause":(left<1080&&left>0?"Reprendre":"Lancer les 18 min")}
-function exportText(){
- const g=G[cur],d=S[cur]||{};const L=[`PROCÈS DE L'ŒIL – Pièce à conviction n° ${g.n} – Groupe ${g.n} : ${g.t}`,""];
+function exportText(k=cur){
+ const g=G[k],d=S[k]||{};const L=[`PROCÈS DE L'ŒIL – Pièce à conviction n° ${g.n} – Groupe ${g.n} : ${g.t}`,""];
  ROLES.forEach(r=>L.push(`${r[1]} : ${d[r[0]]||"…"}`));L.push("","QUESTIONS D'ENQUÊTE");
  g.q.forEach((q,i)=>L.push(`${i+1}. ${q}`,`→ ${d["q"+i]||"…"}`,""));
- if(cur==="groupe-3"&&d.ord)L.push("Classement des yeux : "+d.ord.join(" < "),"");
+ if(k==="groupe-3"&&d.ord)L.push("Classement des yeux : "+d.ord.join(" < "),"");
  L.push("PIÈCE À CONVICTION");PF.forEach(p=>L.push(`${p[1]} : ${d[p[0]]||"…"}`));L.push(`Cette preuve soutient : ${d.camp||"…"}`);
  return L.join("\n");
 }
@@ -222,9 +226,37 @@ function renderPres(){
 }
 function verdict(){document.getElementById("vtx").innerHTML=`<p class="verdict" style="margin-top:14px">Le tribunal constate que l'œil n'est pas l'œuvre d'un ingénieur parfait. Ses imperfections (rétine inversée, tache aveugle), ses variations selon les milieux et l'existence de nombreux yeux intermédiaires, apparus plusieurs fois indépendamment, s'expliquent par l'évolution : des variations apparues au hasard, triées par la sélection naturelle, à partir de structures héritées des ancêtres.</p>`}
 
+function renderSave(){
+ app.style.setProperty("--c","#2e7d4f");
+ const k=G[S.last]?S.last:"groupe-1";
+ app.innerHTML=`<section class="card"><h2>Enregistrer mon travail</h2><p class="lead">Vérifiez votre groupe, relisez vos réponses, puis téléchargez le PDF.</p>
+ <div class="choices" id="gsel">${Object.entries(G).map(([key,g])=>`<button type="button" data-g="${key}" aria-pressed="${key===k}">Groupe ${g.n}</button>`).join("")}</div>
+ <pre class="recap" id="recap"></pre>
+ <div class="actions"><button type="button" class="primary" id="pdf">Télécharger notre travail en PDF</button><button type="button" id="prt">Autre méthode : imprimer en PDF</button><span class="msg" id="pmsg"></span></div></section>
+ <section class="card"><h2>Déposer le PDF sur Pronote</h2><ol class="steps"><li>Ouvrez Pronote, rubrique <b>Travail à faire</b>.</li><li>Choisissez le travail « Le procès de l'œil ».</li><li>Cliquez sur <b>« Copie à déposer »</b> et sélectionnez le fichier PDF téléchargé (dossier Téléchargements).</li><li>Chaque membre du groupe dépose le même PDF.</li></ol></section>`;
+ showRecap(k);
+}
+function showRecap(k){S.save=k;const r=document.getElementById("recap");if(r)r.textContent=exportText(k)}
+const clean=t=>t.replace(/œ/g,"oe").replace(/Œ/g,"OE").replace(/[«»“”]/g,'"').replace(/[’‘]/g,"'").replace(/[–—−]/g,"-").replace(/→/g,"->").replace(/…/g,"...").replace(/[^\x00-\xFF]/g,"");
+function loadPdf(){return window.jspdf?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
+function makePdf(){
+ const k=S.save||"groupe-1",m=document.getElementById("pmsg");m.textContent="Préparation du PDF…";
+ loadPdf().then(()=>{
+  const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});let y=18;
+  clean(exportText(k)).split("\n").forEach((line,i)=>{
+   const big=i===0||/^(QUESTIONS|PIÈCE|PIECE)/.test(line);
+   doc.setFont("helvetica",big?"bold":"normal");doc.setFontSize(i===0?13:11);
+   const parts=line?doc.splitTextToSize(line,180):[""];
+   parts.forEach(t=>{if(y>282){doc.addPage();y=18}doc.text(t,15,y);y+=i===0?7:5.5});
+  });
+  doc.save(`Proces-oeil_groupe${G[k].n}.pdf`);
+  m.textContent="PDF téléchargé : déposez-le sur Pronote (étapes ci-dessous).";
+ }).catch(()=>{m.textContent="Le PDF n'a pas pu être créé : utilisez « Autre méthode : imprimer en PDF »."});
+}
 function route(){
- const h=location.hash.slice(1);cur=G[h]||h==="president"?h:"groupe-1";
- renderTabs();cur==="president"?renderPres():renderGroup(cur);
+ const h=location.hash.slice(1);cur=G[h]||h==="president"||h==="enregistrer"?h:"groupe-1";
+ if(G[cur]){S.last=cur;save()}
+ renderTabs();cur==="president"?renderPres():cur==="enregistrer"?renderSave():renderGroup(cur);
 }
 app.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k||!G[cur])return;S[cur][k]=e.target.value;save();progress()});
 app.addEventListener("click",e=>{
@@ -239,6 +271,9 @@ app.addEventListener("click",e=>{
  if(b.id==="vd"){verdict();return}
  if(b.id==="tgo"){if(timer){clearInterval(timer);timer=null}else{if(left<=0)left=1080;timer=setInterval(()=>{left--;tick();if(left<=0){clearInterval(timer);timer=null;tick()}},1000)}tick();return}
  if(b.id==="trs"){clearInterval(timer);timer=null;left=1080;tick();return}
+ if(b.dataset.g){S.last=b.dataset.g;save();renderSave();return}
+ if(b.id==="pdf"){makePdf();return}
+ if(b.id==="prt"){try{window.print()}catch(err){}return}
  if(b.id==="copy"){const m=document.getElementById("msg");navigator.clipboard.writeText(exportText()).then(()=>{m.textContent="Copié ! Collez-le sur Pronote ou dans un document."},()=>{m.textContent="La copie a été refusée par le navigateur : sélectionnez le texte à la main."});return}
  if(b.id==="clr"){if(b.dataset.sure){S[cur]={};save();renderGroup(cur)}else{b.dataset.sure="1";b.textContent="Cliquer encore pour confirmer"}return}
 });
