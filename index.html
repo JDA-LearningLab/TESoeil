@@ -198,7 +198,7 @@ function renderGroup(k){
  <div><label>Cette preuve soutient plutôt…</label><div class="choices" data-k="camp">${["Paley : un ingénieur parfait","Darwin : l'évolution"].map(o=>`<button type="button" aria-pressed="${S[k].camp===o}">${o}</button>`).join("")}</div></div></div>
  <div class="actions"><button type="button" class="primary" id="copy">Copier notre pièce à conviction</button><button type="button" id="clr">Tout effacer</button><span class="msg" id="msg"></span></div></section>
  <section class="card save"><h2>Enregistrer mon travail</h2><p class="lead">Quand votre dossier est complet, téléchargez-le en PDF puis déposez-le sur Pronote.</p>
- <div class="actions"><button type="button" class="primary" id="pdf">Télécharger notre travail en PDF</button><button type="button" id="prt">Autre méthode : imprimer en PDF</button><span class="msg" id="pmsg"></span></div>
+ <div class="actions"><button type="button" class="primary" id="pdf">Télécharger notre travail en PDF</button><span class="msg" id="pmsg"></span></div>
  <ol class="steps"><li>Ouvrez Pronote, rubrique <b>Travail à faire</b>.</li><li>Choisissez le travail « Le procès de l'œil ».</li><li>Cliquez sur <b>« Copie à déposer »</b> et sélectionnez le fichier PDF téléchargé (dossier Téléchargements).</li></ol></section>`;
  progress();tick();
 }
@@ -244,7 +244,7 @@ function makePdf(){
   });
   doc.save(`Proces-oeil_groupe${G[k].n}.pdf`);
   m.textContent="PDF téléchargé : déposez-le sur Pronote (étapes ci-dessous).";
- }).catch(()=>{m.textContent="Le PDF n'a pas pu être créé : utilisez « Autre méthode : imprimer en PDF »."});
+ }).catch(()=>{m.textContent="Le PDF n'a pas pu être créé : vérifiez la connexion internet et réessayez, ou prévenez votre professeure."});
 }
 function route(){
  const h=location.hash.slice(1);cur=G[h]||h==="president"?h:"groupe-1";
@@ -264,7 +264,7 @@ app.addEventListener("click",e=>{
  if(b.id==="tgo"){if(timer){clearInterval(timer);timer=null}else{if(left<=0)left=1080;timer=setInterval(()=>{left--;tick();if(left<=0){clearInterval(timer);timer=null;tick()}},1000)}tick();return}
  if(b.id==="trs"){clearInterval(timer);timer=null;left=1080;tick();return}
  if(b.id==="pdf"){makePdf();return}
- if(b.id==="prt"){document.getElementById("pz").textContent=exportText(cur);try{window.print()}catch(err){}return}
+ 
  if(b.id==="copy"){const m=document.getElementById("msg");navigator.clipboard.writeText(exportText()).then(()=>{m.textContent="Copié ! Collez-le sur Pronote ou dans un document."},()=>{m.textContent="La copie a été refusée par le navigateur : sélectionnez le texte à la main."});return}
  if(b.id==="clr"){if(b.dataset.sure){S[cur]={};save();renderGroup(cur)}else{b.dataset.sure="1";b.textContent="Cliquer encore pour confirmer"}return}
 });
