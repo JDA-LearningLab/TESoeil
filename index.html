@@ -233,7 +233,7 @@ function renderSave(){
  <div class="choices" id="gsel">${Object.entries(G).map(([key,g])=>`<button type="button" data-g="${key}" aria-pressed="${key===k}">Groupe ${g.n}</button>`).join("")}</div>
  <pre class="recap" id="recap"></pre>
  <div class="actions"><button type="button" class="primary" id="pdf">Télécharger notre travail en PDF</button><button type="button" id="prt">Autre méthode : imprimer en PDF</button><span class="msg" id="pmsg"></span></div></section>
- <section class="card"><h2>Déposer le PDF sur Pronote</h2><ol class="steps"><li>Ouvrez Pronote, rubrique <b>Travail à faire</b>.</li><li>Choisissez le travail « Le procès de l'œil ».</li><li>Cliquez sur <b>« Copie à déposer »</b> et sélectionnez le fichier PDF téléchargé (dossier Téléchargements).</li><li>Chaque membre du groupe dépose le même PDF.</li></ol></section>`;
+ <section class="card"><h2>Déposer le PDF sur Pronote</h2><ol class="steps"><li>Ouvrez Pronote, rubrique <b>Travail à faire</b>.</li><li>Choisissez le travail « Le procès de l'œil ».</li><li>Cliquez sur <b>« Copie à déposer »</b> et sélectionnez le fichier PDF téléchargé (dossier Téléchargements).</li></ol></section>`;
  showRecap(k);
 }
 function showRecap(k){S.save=k;const r=document.getElementById("recap");if(r)r.textContent=exportText(k)}
