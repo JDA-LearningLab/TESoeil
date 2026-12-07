@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-mode="accueil">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -246,7 +246,11 @@ function makePdf(){
   m.textContent="PDF téléchargé : déposez-le sur Pronote (étapes ci-dessous).";
  }).catch(()=>{m.textContent="Le PDF n'a pas pu être créé : vérifiez la connexion internet et réessayez, ou prévenez votre professeure."});
 }
+const MODE=document.documentElement.dataset.mode||"";
 function route(){
+ if(MODE){document.querySelector(".pick").style.display="none";
+  if(MODE==="accueil"){app.style.setProperty("--c","var(--red)");app.innerHTML=`<section class="card"><h2>Bienvenue au tribunal</h2><p class="lead">Chaque groupe d'experts dispose de son propre dossier. Demandez à votre professeure le lien de votre groupe.</p></section>`;return}
+  cur=MODE;MODE==="president"?renderPres():renderGroup(cur);return}
  const h=location.hash.slice(1);cur=G[h]||h==="president"?h:"groupe-1";
  renderTabs();cur==="president"?renderPres():renderGroup(cur);
 }
@@ -270,7 +274,7 @@ app.addEventListener("click",e=>{
 });
 document.getElementById("lbx").addEventListener("click",()=>document.getElementById("lb").close());
 document.getElementById("lb").addEventListener("click",e=>{if(e.target.id==="lb")e.target.close()});
-addEventListener("hashchange",()=>{route();scrollTo(0,document.querySelector(".pick").offsetTop)});
+addEventListener("hashchange",()=>{if(MODE)return;route();scrollTo(0,document.querySelector(".pick").offsetTop)});
 route();
 }
 </script>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr" data-mode="groupe-2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Le procès de l'œil – Groupe 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tribunal ludique, sérieux mais vivant, pour des élèves de terminale
+   IDEA: un dossier d'instruction judiciaire — onglets de dossiers, tampons, pièces à conviction
+   PICTURE: l'œil-sceau du tribunal en tête, puis le dossier de travail du groupe lui-même
+   COLOUR and TYPE: rouge de toge #7a1f2b dominant, papier blanc, or d'iris #d99a1e en accent ; Archivo 800 + Source Sans 3
+   LAYOUT: bandeau tribunal, sélecteur de dossiers, colonne de travail unique et calme */
+:root{color-scheme:light dark;--bg:light-dark(#faf9f7,#16131a);--panel:light-dark(#ffffff,#221d26);--ink:light-dark(#1e1a22,#f1ecf3);--soft:light-dark(#625a68,#b7aebd);--line:light-dark(#e3dde3,#3a3240);--red:light-dark(#7a1f2b,#c4495a);--redbg:#7a1f2b;--gold:#d99a1e;--g1:light-dark(#7a1f2b,#d0566a);--g2:light-dark(#1f5f7a,#5cb3d6);--g3:light-dark(#4b3a8a,#a493f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);padding:8px 16px;cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--redbg);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;align-items:center}
+.case{font-weight:600;opacity:.85;margin-bottom:10px}
+.top h1{font-size:clamp(34px,6vw,54px);font-weight:800}
+.top p{max-width:60ch;margin:14px 0 0;font-size:18px;opacity:.95}
+.q{display:inline-block;margin-top:18px;background:#fff;color:#7a1f2b;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(19px,2.4vw,24px);padding:12px 18px;border-radius:12px}
+.seal svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.top .wrap{grid-template-columns:1fr}.seal{max-width:160px;order:-1}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <div class="case">Tribunal des sciences · Affaire n° 1802 « Paley contre Darwin »</div>
+      <h1>Le procès de l'œil</h1>
+      <p>En 1802, William Paley affirme que l'œil, plus complexe qu'une montre, est forcément l'œuvre d'un concepteur parfait. En 1859, Charles Darwin propose une autre explication : une longue suite de petites modifications triées par la sélection naturelle. Trois groupes d'experts ont 18 minutes pour réunir des preuves. Le tribunal ne retient que les affirmations appuyées sur un document.</p>
+      <div class="q">L'œil est-il l'œuvre d'un ingénieur parfait ?</div>
+    </div>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="94" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 6"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-width="2"/>
+        <path d="M30 100 Q100 40 170 100 Q100 160 30 100Z" fill="#fff"/>
+        <circle cx="100" cy="100" r="34" fill="#d99a1e"/>
+        <circle cx="100" cy="100" r="34" fill="none" stroke="#a86f05" stroke-width="3"/>
+        <circle cx="100" cy="100" r="15" fill="#1e1a22"/>
+        <circle cx="91" cy="91" r="6" fill="#fff" opacity=".85"/>
+        <circle cx="128" cy="112" r="5" fill="#7a1f2b"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.pick{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding-top:14px;padding-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;max-width:1100px;margin:0 auto}
+.tabs a{flex:1 1 200px;display:block;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;background:var(--bg)}
+.tabs a b{display:block;font-family:Archivo,sans-serif}
+.tabs a span{font-size:14px;color:var(--soft)}
+.tabs a[aria-current=page]{border-color:var(--c);background:var(--c);color:#fff}
+.tabs a[aria-current=page] span{color:#fff;opacity:.9}
+@media(max-width:600px){.tabs a span{display:none}}
+</style>
+<nav class="band pick" aria-label="Choisir son dossier">
+  <div class="tabs" id="tabs"></div>
+</nav>
+
+<style>
+main .wrap{display:grid;gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.card h2{font-size:clamp(24px,3vw,32px);color:var(--c)}
+.card h3{font-size:20px;margin-bottom:10px}
+.lead{font-size:18px;margin:10px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.timer{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,5vw,44px);font-variant-numeric:tabular-nums;color:var(--c)}
+.timer.out{color:#c0392b}
+.prog{flex:1 1 220px}
+.prog .track{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .fill{height:100%;width:0;background:var(--c);transition:width .4s}
+.prog small{color:var(--soft)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px}
+label{display:block;font-weight:600;margin-bottom:4px}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:16px}
+textarea{min-height:92px;resize:vertical}
+.hint{font-size:14px;color:var(--soft);font-weight:400}
+.docs{display:grid;gap:18px}
+.doc figure{margin:0}
+.doc img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:zoom-in;display:block}
+.doc figcaption{font-weight:700;margin-bottom:8px}
+.qs{display:grid;gap:18px;counter-reset:q}
+.qitem label::before{counter-increment:q;content:counter(q) ". ";color:var(--c)}
+</style>
+<main class="band">
+  <div class="wrap" id="app"></div>
+</main>
+
+<style>
+.defi{border:2px dashed var(--c)}
+.mariotte{display:flex;justify-content:space-between;align-items:center;background:#fff;color:#111;border-radius:12px;padding:28px clamp(20px,6vw,60px);margin:14px 0;font-size:40px;font-weight:800;max-width:520px}
+.mariotte i{display:block;width:34px;height:34px;border-radius:50%;background:#111}
+.order{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.order li{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.order li span{flex:1;font-weight:600}
+.order li em{font-style:normal;color:var(--soft);width:1.5em}
+.order button{min-width:44px;padding:4px}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.choices button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.fb{margin-top:8px;padding:10px 14px;border-radius:10px;background:var(--bg);border-left:4px solid var(--c)}
+.piece{background:var(--panel);border:2px solid var(--c);border-radius:16px;padding:clamp(18px,3vw,28px);position:relative}
+.piece .grid{display:grid;gap:14px}
+.stamp{position:absolute;top:16px;right:16px;transform:rotate(-12deg);border:3px solid var(--c);color:var(--c);font-family:Archivo,sans-serif;font-weight:800;padding:6px 12px;border-radius:8px;opacity:0;transition:opacity .5s,transform .5s}
+.stamp.on{opacity:1;transform:rotate(-8deg) scale(1.05)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.primary{background:var(--c);color:#fff;border-color:var(--c)}
+.msg{color:var(--soft);font-size:15px;align-self:center}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(96vw,1080px);background:var(--panel)}
+dialog img{display:block;max-width:100%;max-height:85vh}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog button{position:absolute;top:8px;right:8px}
+@media(max-width:600px){.stamp{position:static;display:inline-block;margin-bottom:10px}}
+.pres table{width:100%;border-collapse:collapse}
+.pres td,.pres th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.votes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.vote{border:1.5px solid var(--line);border-radius:12px;padding:14px}
+.vote .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.vote .n{font-family:Archivo,sans-serif;font-weight:800;font-size:28px;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.verdict{font-size:19px;background:var(--redbg);color:#fff;border-radius:12px;padding:18px}
+.recap{white-space:pre-wrap;font:15px/1.5 "Source Sans 3",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:420px;overflow:auto}
+.steps{padding-left:1.3em;margin:10px 0 0}.steps li{margin:6px 0}
+#pz{display:none;white-space:pre-wrap;font:12pt/1.5 "Source Sans 3",sans-serif;color:#000}
+@media print{body>*:not(#pz){display:none!important}#pz{display:block}body{background:#fff}}
+footer{color:var(--soft);font-size:14px;text-align:center}
+</style>
+<div id="pz"></div>
+<dialog id="lb"><button type="button" id="lbx">Fermer</button><img id="lbimg" alt=""></dialog>
+<footer class="band">Conception pédagogique : N. Rousseau · Terminale enseignement scientifique · Les réponses sont gardées dans ce navigateur uniquement : pensez à enregistrer votre travail en PDF.</footer>
+
+<script>
+{
+const G={
+ "groupe-1":{n:1,c:"var(--g1)",t:"Les vices de fabrication",s:"Rétine, tache aveugle",
+  m:"Prouver au tribunal que l'œil humain présente des défauts, et le faire constater par toute la classe.",
+  docs:[["img/1A.png","Doc 1A – L'œil des vertébrés et sa tache aveugle"],["img/1B.png","Doc 1B – La structure de la rétine : trajet de la lumière et des messages nerveux"],["img/1C.png","Doc 1C – L'expérience de Mariotte"]],
+  q:["(Doc 1B) Suivez la flèche jaune : quelles couches la lumière traverse-t-elle avant d'atteindre les photorécepteurs ? Suivez les flèches rouges : dans quel sens partent les messages nerveux ?","(Docs 1A et 1B) Expliquez pourquoi il existe une zone sans photorécepteurs dans la rétine.","(Doc 1C) Après le défi ci-dessous, rédigez des consignes simples pour faire réaliser l'expérience à toute la classe pendant l'audience.","Un ingénieur qui fabrique un appareil photo placerait-il les câbles devant le capteur ? Justifiez."]},
+ "groupe-2":{n:2,c:"var(--g2)",t:"Un œil qui suit le mode de vie",s:"Chat, rat-taupe",
+  m:"Montrer au tribunal que l'œil n'a pas une forme fixée une fois pour toutes : il change selon le milieu de vie, parfois jusqu'à presque disparaître.",
+  docs:[["img/2A.png","Doc 2A – Le tapetum lucidum : pourquoi les yeux du chat brillent dans la nuit"],["img/2B.png","Doc 2B – L'œil du rat-taupe, un mammifère des terriers obscurs"]],
+  q:["(Doc 2A) Quel avantage le tapetum lucidum donne-t-il au chat ? Dans quel mode de vie cet avantage compte-t-il le plus ?","(Doc 2B) Les ancêtres des mammifères avaient un œil complexe. Qu'est devenu l'œil chez le rat-taupe ? Pourquoi n'a-t-il pas été conservé ?","Un ingénieur parfait construirait-il un organe complexe pour le laisser ensuite s'atrophier ? Que montrent ces deux exemples ?"]},
+ "groupe-3":{n:3,c:"var(--g3)",t:"L'enquête chez les mollusques",s:"Pieuvre, nautile, patelle…",
+  m:"Montrer au tribunal qu'il existe d'autres façons de construire un œil, et qu'un « demi-œil » peut déjà servir.",
+  docs:[["img/3A.png","Doc 3A – L'œil d'un céphalopode (à comparer avec le doc 1A ci-dessous)"],["img/1A.png","Doc 1A – Pour comparer : l'œil des vertébrés"],["img/3B.jpg","Doc 3B – Six mollusques et leur mode de vie"],["img/3D.png","Doc 3C – Arbre phylogénétique des yeux de mollusques"]],
+  q:["(Docs 3A et 1A) Repérez la position des fibres nerveuses par rapport aux photorécepteurs. Le céphalopode a-t-il une tache aveugle ?","(Docs 3B et 3C) Après avoir classé les yeux dans le défi ci-dessous : chaque œil est-il utile à son propriétaire ? Justifiez avec son mode de vie.","(Doc 3C) Des espèces très proches ont-elles toujours des yeux semblables ? Des espèces éloignées peuvent-elles avoir des yeux semblables ? Comparez par exemple l'ormeau et le calliostome, puis le calmar et la coquille Saint-Jacques. Que peut-on en déduire ?","Que répondez-vous à quelqu'un qui affirme qu'« un demi-œil ne sert à rien » ?"]}
+};
+const PF=[["obs","Ce que nous avons observé (avec le numéro du document)"],["ded","Ce que nous en déduisons"],["preuve","Notre preuve en une phrase, à dire à la barre"]];
+const ROLES=[["greffier","Greffiers (écrivent)"],["temoin","Témoins (parlent à la barre)"],["defenseur","Défenseurs des preuves"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem("proces-oeil")||"{}")}catch(e){S={}}
+const save=()=>{try{localStorage.setItem("proces-oeil",JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app"),tabs=document.getElementById("tabs");
+let timer=null,left=18*60,cur="";
+
+function renderTabs(){
+ const all=Object.entries(G).map(([k,g])=>`<a href="#${k}" style="--c:${g.c}" ${cur===k?'aria-current="page"':''}><b>Groupe ${g.n} · ${g.t}</b><span>${g.s}</span></a>`);
+ all.push(`<a href="#president" style="--c:var(--gold)" ${cur==="president"?'aria-current="page"':''}><b>Président du tribunal</b><span>Votes, audience, verdict</span></a>`);
+ tabs.innerHTML=all.join("");
+}
+function field(k,label,area){const v=esc((S[cur]||{})[k]||"");return area?`<div><label for="f-${k}">${label}</label><textarea id="f-${k}" data-k="${k}">${v}</textarea></div>`:`<div><label for="f-${k}">${label}</label><input type="text" id="f-${k}" data-k="${k}" value="${v}"></div>`}
+
+function defi(k){
+ const d=S[k]||{};
+ if(k==="groupe-1")return `<section class="card defi"><h3>Défi : faites disparaître le point noir</h3><p>Fermez l'œil <b>gauche</b>, fixez la croix avec l'œil droit sans la quitter du regard, et approchez lentement votre visage de l'écran (de 50 cm à 20 cm environ).</p><div class="mariotte" aria-label="Test de la tache aveugle"><span>+</span><i></i></div><p>Le point a-t-il disparu ?</p><div class="choices" data-k="mar">${["Oui, il a disparu","Non, pas encore"].map(o=>`<button type="button" aria-pressed="${d.mar===o}">${o}</button>`).join("")}</div>${d.mar==="Oui, il a disparu"?`<div class="fb">Bravo : l'image du point est tombée sur la tache aveugle. Mesurez la distance œil–écran et notez-la dans la question 3.</div>`:d.mar?`<div class="fb">Gardez bien l'œil droit sur la croix et avancez plus lentement : le point disparaît d'un coup.</div>`:""}</section>`;
+ if(k==="groupe-2"){const o=["Vrai","Faux"];return `<section class="card defi"><h3>Défi : le piège du tribunal</h3><p>Le président affirme : « Les yeux du rat-taupe se sont atrophiés <b>pour</b> s'adapter à l'obscurité. » Vrai ou faux ?</p><div class="choices" data-k="piege">${o.map(x=>`<button type="button" aria-pressed="${d.piege===x}">${x}</button>`).join("")}</div>${d.piege==="Faux"?`<div class="fb">Exact. L'évolution n'a pas de but. Dans l'obscurité, des variations réduisant l'œil n'étaient plus désavantageuses (voire avantageuses, un œil coûte de l'énergie) : elles se sont répandues au fil des générations.</div>`:d.piege==="Vrai"?`<div class="fb">Attention, c'est le piège ! Dire « pour » suppose un but. Reformulez avec « variation » et « sélection naturelle ».</div>`:""}</section>`}
+ const eyes=d.ord||["Calmar","Patelle","Coquille Saint-Jacques","Ormeau","Nautile","Calliostome"];
+ return `<section class="card defi"><h3>Défi : classez les yeux du plus simple au plus complexe</h3><p>Utilisez les schémas d'yeux du doc 3C. Les flèches déplacent chaque mollusque.</p><ol class="order" id="ord">${eyes.map((e,i)=>`<li><em>${i+1}</em><span>${esc(e)}</span><button type="button" data-mv="${i}" data-d="-1" aria-label="Monter ${esc(e)}">↑</button><button type="button" data-mv="${i}" data-d="1" aria-label="Descendre ${esc(e)}">↓</button></li>`).join("")}</ol></section>`;
+}
+
+function renderGroup(k){
+ const g=G[k];S[k]=S[k]||{};
+ app.style.setProperty("--c",g.c);
+ app.innerHTML=`
+ <section class="card"><div class="bar"><div><h2>Groupe ${g.n} · ${g.t}</h2><p class="lead"><b>Votre mission :</b> ${g.m}</p></div></div></section>
+ <section class="card"><div class="bar"><div><div class="timer" id="tm">18:00</div><div class="actions" style="margin-top:6px"><button type="button" id="tgo">Lancer les 18 min</button><button type="button" id="trs">Remettre à zéro</button></div></div><div class="prog"><div class="track"><div class="fill" id="pf"></div></div><small id="pt"></small></div></div>
+ <h3 style="margin-top:18px">Qui fait quoi ?</h3><p class="hint" style="margin:0 0 8px">6 élèves par groupe : 2 par rôle. Écrivez les deux prénoms dans chaque case.</p><div class="roles">${ROLES.map(r=>field(r[0],r[1])).join("")}</div></section>
+ <section class="docs">${g.docs.map(d=>`<div class="card doc"><figure><figcaption>${d[1]}</figcaption><img src="${d[0]}" alt="${esc(d[1])}" loading="lazy"></figure><p class="hint">Cliquez sur l'image pour l'agrandir.</p></div>`).join("")}</section>
+ ${defi(k)}
+ <section class="card"><h3>Questions d'enquête</h3><div class="qs">${g.q.map((q,i)=>`<div class="qitem">${field("q"+i,q,true)}</div>`).join("")}</div></section>
+ <section class="piece"><div class="stamp" id="stamp">Dossier complet</div><h2>Pièce à conviction n° ${g.n}</h2><p class="hint">Les témoins s'en serviront à la barre.</p>
+ <div class="grid">${PF.map(p=>field(p[0],p[1],true)).join("")}
+ <div><label>Cette preuve soutient plutôt…</label><div class="choices" data-k="camp">${["Paley : un ingénieur parfait","Darwin : l'évolution"].map(o=>`<button type="button" aria-pressed="${S[k].camp===o}">${o}</button>`).join("")}</div></div></div>
+ <div class="actions"><button type="button" class="primary" id="copy">Copier notre pièce à conviction</button><button type="button" id="clr">Tout effacer</button><span class="msg" id="msg"></span></div></section>
+ <section class="card save"><h2>Enregistrer mon travail</h2><p class="lead">Quand votre dossier est complet, téléchargez-le en PDF puis déposez-le sur Pronote.</p>
+ <div class="actions"><button type="button" class="primary" id="pdf">Télécharger notre travail en PDF</button><span class="msg" id="pmsg"></span></div>
+ <ol class="steps"><li>Ouvrez Pronote, rubrique <b>Travail à faire</b>.</li><li>Choisissez le travail « Le procès de l'œil ».</li><li>Cliquez sur <b>« Copie à déposer »</b> et sélectionnez le fichier PDF téléchargé (dossier Téléchargements).</li></ol></section>`;
+ progress();tick();
+}
+function progress(){
+ if(!G[cur])return;const g=G[cur],d=S[cur]||{};
+ const keys=[...ROLES.map(r=>r[0]),...g.q.map((_,i)=>"q"+i),...PF.map(p=>p[0]),"camp"];
+ const done=keys.filter(k=>(d[k]||"").trim()).length,p=Math.round(done/keys.length*100);
+ const f=document.getElementById("pf");if(f)f.style.width=p+"%";
+ const t=document.getElementById("pt");if(t)t.textContent=`Dossier rempli à ${p} % (${done} cases sur ${keys.length})`;
+ const st=document.getElementById("stamp");if(st)st.classList.toggle("on",p===100);
+}
+function tick(){const el=document.getElementById("tm");if(!el)return;const m=Math.floor(Math.max(left,0)/60),s=Math.max(left,0)%60;el.textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;el.classList.toggle("out",left<=0);const b=document.getElementById("tgo");if(b)b.textContent=timer?"Pause":(left<1080&&left>0?"Reprendre":"Lancer les 18 min")}
+function exportText(k=cur){
+ const g=G[k],d=S[k]||{};const L=[`PROCÈS DE L'ŒIL – Pièce à conviction n° ${g.n} – Groupe ${g.n} : ${g.t}`,""];
+ ROLES.forEach(r=>L.push(`${r[1]} : ${d[r[0]]||"…"}`));L.push("","QUESTIONS D'ENQUÊTE");
+ g.q.forEach((q,i)=>L.push(`${i+1}. ${q}`,`→ ${d["q"+i]||"…"}`,""));
+ if(k==="groupe-3"&&d.ord)L.push("Classement des yeux : "+d.ord.join(" < "),"");
+ L.push("PIÈCE À CONVICTION");PF.forEach(p=>L.push(`${p[1]} : ${d[p[0]]||"…"}`));L.push(`Cette preuve soutient : ${d.camp||"…"}`);
+ return L.join("\n");
+}
+
+function renderPres(){
+ app.style.setProperty("--c","var(--red)");const v=S.votes||{};const n=k=>v[k]||0;
+ const box=(id,t)=>`<div class="vote"><h3>${t}</h3>${[["P","Paley : ingénieur parfait"],["D","Darwin : évolution"]].map(([c,l])=>`<div class="row"><span>${l}</span><span style="display:flex;gap:6px;align-items:center"><button type="button" data-v="${id+c}" data-d="-1" aria-label="Retirer une voix">−</button><span class="n">${n(id+c)}</span><button type="button" data-v="${id+c}" data-d="1" aria-label="Ajouter une voix">+</button></span></div>`).join("")}</div>`;
+ app.innerHTML=`<section class="card pres"><h2>Ouverture de l'audience</h2><p class="lead">Lisez l'acte d'accusation en haut de page, puis faites voter la classe à main levée.</p><div class="votes" style="margin-top:14px">${box("a","Vote d'ouverture")}${box("b","Vote après l'audience")}</div><div class="actions"><button type="button" id="vr">Remettre les votes à zéro</button></div></section>
+ <section class="card pres"><h2>Ordre de l'audience</h2><p class="lead">5 minutes par groupe : 3 minutes de témoignage, puis 2 questions. Toute affirmation sans document est « rejetée par la cour ».</p>
+ <table><thead><tr><th>Ordre</th><th>Témoins</th></tr></thead><tbody><tr><td>1</td><td>Groupe 1 · Vices de fabrication (fait faire l'expérience de Mariotte à toute la classe)</td></tr><tr><td>2</td><td>Groupe 2 · L'œil et le mode de vie</td></tr><tr><td>3</td><td>Groupe 3 · Les mollusques</td></tr></tbody></table></section>
+ <section class="card pres"><h2>Le verdict</h2><div class="actions"><button type="button" class="primary" id="vd">Prononcer le verdict</button></div><div id="vtx"></div></section>`;
+}
+function verdict(){document.getElementById("vtx").innerHTML=`<p class="verdict" style="margin-top:14px">Le tribunal constate que l'œil n'est pas l'œuvre d'un ingénieur parfait. Ses imperfections (rétine inversée, tache aveugle), ses variations selon les milieux et l'existence de nombreux yeux intermédiaires, apparus plusieurs fois indépendamment, s'expliquent par l'évolution : des variations apparues au hasard, triées par la sélection naturelle, à partir de structures héritées des ancêtres.</p>`}
+
+const clean=t=>t.replace(/œ/g,"oe").replace(/Œ/g,"OE").replace(/[«»“”]/g,'"').replace(/[’‘]/g,"'").replace(/[–—−]/g,"-").replace(/→/g,"->").replace(/…/g,"...").replace(/[^\x00-\xFF]/g,"");
+function loadPdf(){return window.jspdf?Promise.resolve():new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";sc.onload=ok;sc.onerror=ko;document.head.appendChild(sc)})}
+function makePdf(){
+ const k=cur,m=document.getElementById("pmsg");m.textContent="Préparation du PDF…";
+ loadPdf().then(()=>{
+  const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});let y=18;
+  clean(exportText(k)).split("\n").forEach((line,i)=>{
+   const big=i===0||/^(QUESTIONS|PIÈCE|PIECE)/.test(line);
+   doc.setFont("helvetica",big?"bold":"normal");doc.setFontSize(i===0?13:11);
+   const parts=line?doc.splitTextToSize(line,180):[""];
+   parts.forEach(t=>{if(y>282){doc.addPage();y=18}doc.text(t,15,y);y+=i===0?7:5.5});
+  });
+  doc.save(`Proces-oeil_groupe${G[k].n}.pdf`);
+  m.textContent="PDF téléchargé : déposez-le sur Pronote (étapes ci-dessous).";
+ }).catch(()=>{m.textContent="Le PDF n'a pas pu être créé : vérifiez la connexion internet et réessayez, ou prévenez votre professeure."});
+}
+const MODE=document.documentElement.dataset.mode||"";
+function route(){
+ if(MODE){document.querySelector(".pick").style.display="none";
+  if(MODE==="accueil"){app.style.setProperty("--c","var(--red)");app.innerHTML=`<section class="card"><h2>Bienvenue au tribunal</h2><p class="lead">Chaque groupe d'experts dispose de son propre dossier. Demandez à votre professeure le lien de votre groupe.</p></section>`;return}
+  cur=MODE;MODE==="president"?renderPres():renderGroup(cur);return}
+ const h=location.hash.slice(1);cur=G[h]||h==="president"?h:"groupe-1";
+ renderTabs();cur==="president"?renderPres():renderGroup(cur);
+}
+app.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k||!G[cur])return;S[cur][k]=e.target.value;save();progress()});
+app.addEventListener("click",e=>{
+ const b=e.target.closest("button"),img=e.target.closest(".doc img");
+ if(img){document.getElementById("lbimg").src=img.src;document.getElementById("lbimg").alt=img.alt;document.getElementById("lb").showModal();return}
+ if(!b)return;
+ const ch=b.closest(".choices");
+ if(ch&&G[cur]){S[cur][ch.dataset.k]=b.textContent;save();const y=scrollY;renderGroup(cur);scrollTo(0,y);return}
+ if(b.dataset.mv!==undefined){const d=S[cur];const arr=d.ord||[...document.querySelectorAll("#ord span")].map(s=>s.textContent);const i=+b.dataset.mv,j=i+ +b.dataset.d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];d.ord=arr;save();const y=scrollY;renderGroup(cur);scrollTo(0,y);return}
+ if(b.dataset.v){S.votes=S.votes||{};S.votes[b.dataset.v]=Math.max(0,(S.votes[b.dataset.v]||0)+ +b.dataset.d);save();renderPres();return}
+ if(b.id==="vr"){S.votes={};save();renderPres();return}
+ if(b.id==="vd"){verdict();return}
+ if(b.id==="tgo"){if(timer){clearInterval(timer);timer=null}else{if(left<=0)left=1080;timer=setInterval(()=>{left--;tick();if(left<=0){clearInterval(timer);timer=null;tick()}},1000)}tick();return}
+ if(b.id==="trs"){clearInterval(timer);timer=null;left=1080;tick();return}
+ if(b.id==="pdf"){makePdf();return}
+ 
+ if(b.id==="copy"){const m=document.getElementById("msg");navigator.clipboard.writeText(exportText()).then(()=>{m.textContent="Copié ! Collez-le sur Pronote ou dans un document."},()=>{m.textContent="La copie a été refusée par le navigateur : sélectionnez le texte à la main."});return}
+ if(b.id==="clr"){if(b.dataset.sure){S[cur]={};save();renderGroup(cur)}else{b.dataset.sure="1";b.textContent="Cliquer encore pour confirmer"}return}
+});
+document.getElementById("lbx").addEventListener("click",()=>document.getElementById("lb").close());
+document.getElementById("lb").addEventListener("click",e=>{if(e.target.id==="lb")e.target.close()});
+addEventListener("hashchange",()=>{if(MODE)return;route();scrollTo(0,document.querySelector(".pick").offsetTop)});
+route();
+}
+</script>
+</body>
+</html>
