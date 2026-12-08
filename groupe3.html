@@ -170,7 +170,7 @@ let timer=null,left=20*60,cur="";
 
 function renderTabs(){
  const all=Object.entries(G).map(([k,g])=>`<a href="#${k}" style="--c:${g.c}" ${cur===k?'aria-current="page"':''}><b>Groupe ${g.n} · ${g.t}</b><span>${g.s}</span></a>`);
- all.push(`<a href="#president" style="--c:var(--gold)" ${cur==="president"?'aria-current="page"':''}><b>Président du tribunal</b><span>Votes, audience, verdict</span></a>`);
+ if(MODE!=="eleves")all.push(`<a href="#president" style="--c:var(--gold)" ${cur==="president"?'aria-current="page"':''}><b>Président du tribunal</b><span>Votes, audience, verdict</span></a>`);
  tabs.innerHTML=all.join("");
 }
 function field(k,label,area){const v=esc((S[cur]||{})[k]||"");return area?`<div><label for="f-${k}">${label}</label><textarea id="f-${k}" data-k="${k}">${v}</textarea></div>`:`<div><label for="f-${k}">${label}</label><input type="text" id="f-${k}" data-k="${k}" value="${v}"></div>`}
@@ -248,10 +248,10 @@ function makePdf(){
 }
 const MODE=document.documentElement.dataset.mode||"";
 function route(){
- if(MODE){document.querySelector(".pick").style.display="none";
+ if(MODE&&MODE!=="eleves"){document.querySelector(".pick").style.display="none";
   if(MODE==="accueil"){app.style.setProperty("--c","var(--red)");app.innerHTML=`<section class="card"><h2>Bienvenue au tribunal</h2><p class="lead">Chaque groupe d'experts dispose de son propre dossier. Demandez à votre professeure le lien de votre groupe.</p></section>`;return}
   cur=MODE;MODE==="president"?renderPres():renderGroup(cur);return}
- const h=location.hash.slice(1);cur=G[h]||h==="president"?h:"groupe-1";
+ const h=location.hash.slice(1);cur=G[h]||(h==="president"&&MODE!=="eleves")?h:"groupe-1";
  renderTabs();cur==="president"?renderPres():renderGroup(cur);
 }
 app.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k||!G[cur])return;S[cur][k]=e.target.value;save();progress()});
@@ -274,7 +274,7 @@ app.addEventListener("click",e=>{
 });
 document.getElementById("lbx").addEventListener("click",()=>document.getElementById("lb").close());
 document.getElementById("lb").addEventListener("click",e=>{if(e.target.id==="lb")e.target.close()});
-addEventListener("hashchange",()=>{if(MODE)return;route();scrollTo(0,document.querySelector(".pick").offsetTop)});
+addEventListener("hashchange",()=>{if(MODE&&MODE!=="eleves")return;route();scrollTo(0,document.querySelector(".pick").offsetTop)});
 route();
 }
 </script>
