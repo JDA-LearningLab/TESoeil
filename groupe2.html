@@ -42,7 +42,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
     <div>
       <div class="case">Tribunal des sciences · Affaire n° 1802 « Paley contre Darwin »</div>
       <h1>Le procès de l'œil</h1>
-      <p>En 1802, William Paley affirme que l'œil, plus complexe qu'une montre, est forcément l'œuvre d'un concepteur parfait. En 1859, Charles Darwin propose une autre explication : une longue suite de petites modifications triées par la sélection naturelle. Trois groupes d'experts ont 18 minutes pour réunir des preuves. Le tribunal ne retient que les affirmations appuyées sur un document.</p>
+      <p>En 1802, William Paley affirme que l'œil, plus complexe qu'une montre, est forcément l'œuvre d'un concepteur parfait. En 1859, Charles Darwin propose une autre explication : une longue suite de petites modifications triées par la sélection naturelle. Trois groupes d'experts ont 20 minutes pour réunir des preuves. Le tribunal ne retient que les affirmations appuyées sur un document.</p>
       <div class="q">L'œil est-il l'œuvre d'un ingénieur parfait ?</div>
     </div>
     <div class="seal" aria-hidden="true">
@@ -122,7 +122,7 @@ textarea{min-height:92px;resize:vertical}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .primary{background:var(--c);color:#fff;border-color:var(--c)}
 .msg{color:var(--soft);font-size:15px;align-self:center}
-dialog{border:0;border-radius:14px;padding:0;max-width:min(96vw,1080px);background:var(--panel)}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(96vw,1200px);background:var(--panel)}
 dialog img{display:block;max-width:100%;max-height:85vh}
 dialog::backdrop{background:rgba(0,0,0,.75)}
 dialog button{position:absolute;top:8px;right:8px}
@@ -166,7 +166,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 let S={};try{S=JSON.parse(localStorage.getItem("proces-oeil")||"{}")}catch(e){S={}}
 const save=()=>{try{localStorage.setItem("proces-oeil",JSON.stringify(S))}catch(e){}};
 const app=document.getElementById("app"),tabs=document.getElementById("tabs");
-let timer=null,left=18*60,cur="";
+let timer=null,left=20*60,cur="";
 
 function renderTabs(){
  const all=Object.entries(G).map(([k,g])=>`<a href="#${k}" style="--c:${g.c}" ${cur===k?'aria-current="page"':''}><b>Groupe ${g.n} · ${g.t}</b><span>${g.s}</span></a>`);
@@ -188,7 +188,7 @@ function renderGroup(k){
  app.style.setProperty("--c",g.c);
  app.innerHTML=`
  <section class="card"><div class="bar"><div><h2>Groupe ${g.n} · ${g.t}</h2><p class="lead"><b>Votre mission :</b> ${g.m}</p></div></div></section>
- <section class="card"><div class="bar"><div><div class="timer" id="tm">18:00</div><div class="actions" style="margin-top:6px"><button type="button" id="tgo">Lancer les 18 min</button><button type="button" id="trs">Remettre à zéro</button></div></div><div class="prog"><div class="track"><div class="fill" id="pf"></div></div><small id="pt"></small></div></div>
+ <section class="card"><div class="bar"><div><div class="timer" id="tm">20:00</div><div class="actions" style="margin-top:6px"><button type="button" id="tgo">Lancer les 20 min</button><button type="button" id="trs">Remettre à zéro</button></div></div><div class="prog"><div class="track"><div class="fill" id="pf"></div></div><small id="pt"></small></div></div>
  <h3 style="margin-top:18px">Qui fait quoi ?</h3><p class="hint" style="margin:0 0 8px">6 élèves par groupe : 2 par rôle. Écrivez les deux prénoms dans chaque case.</p><div class="roles">${ROLES.map(r=>field(r[0],r[1])).join("")}</div></section>
  <section class="docs">${g.docs.map(d=>`<div class="card doc"><figure><figcaption>${d[1]}</figcaption><img src="${d[0]}" alt="${esc(d[1])}" loading="lazy"></figure><p class="hint">Cliquez sur l'image pour l'agrandir.</p></div>`).join("")}</section>
  ${defi(k)}
@@ -210,7 +210,7 @@ function progress(){
  const t=document.getElementById("pt");if(t)t.textContent=`Dossier rempli à ${p} % (${done} cases sur ${keys.length})`;
  const st=document.getElementById("stamp");if(st)st.classList.toggle("on",p===100);
 }
-function tick(){const el=document.getElementById("tm");if(!el)return;const m=Math.floor(Math.max(left,0)/60),s=Math.max(left,0)%60;el.textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;el.classList.toggle("out",left<=0);const b=document.getElementById("tgo");if(b)b.textContent=timer?"Pause":(left<1080&&left>0?"Reprendre":"Lancer les 18 min")}
+function tick(){const el=document.getElementById("tm");if(!el)return;const m=Math.floor(Math.max(left,0)/60),s=Math.max(left,0)%60;el.textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;el.classList.toggle("out",left<=0);const b=document.getElementById("tgo");if(b)b.textContent=timer?"Pause":(left<1200&&left>0?"Reprendre":"Lancer les 20 min")}
 function exportText(k=cur){
  const g=G[k],d=S[k]||{};const L=[`PROCÈS DE L'ŒIL – Pièce à conviction n° ${g.n} – Groupe ${g.n} : ${g.t}`,""];
  ROLES.forEach(r=>L.push(`${r[1]} : ${d[r[0]]||"…"}`));L.push("","QUESTIONS D'ENQUÊTE");
@@ -265,8 +265,8 @@ app.addEventListener("click",e=>{
  if(b.dataset.v){S.votes=S.votes||{};S.votes[b.dataset.v]=Math.max(0,(S.votes[b.dataset.v]||0)+ +b.dataset.d);save();renderPres();return}
  if(b.id==="vr"){S.votes={};save();renderPres();return}
  if(b.id==="vd"){verdict();return}
- if(b.id==="tgo"){if(timer){clearInterval(timer);timer=null}else{if(left<=0)left=1080;timer=setInterval(()=>{left--;tick();if(left<=0){clearInterval(timer);timer=null;tick()}},1000)}tick();return}
- if(b.id==="trs"){clearInterval(timer);timer=null;left=1080;tick();return}
+ if(b.id==="tgo"){if(timer){clearInterval(timer);timer=null}else{if(left<=0)left=1200;timer=setInterval(()=>{left--;tick();if(left<=0){clearInterval(timer);timer=null;tick()}},1000)}tick();return}
+ if(b.id==="trs"){clearInterval(timer);timer=null;left=1200;tick();return}
  if(b.id==="pdf"){makePdf();return}
  
  if(b.id==="copy"){const m=document.getElementById("msg");navigator.clipboard.writeText(exportText()).then(()=>{m.textContent="Copié ! Collez-le sur Pronote ou dans un document."},()=>{m.textContent="La copie a été refusée par le navigateur : sélectionnez le texte à la main."});return}
